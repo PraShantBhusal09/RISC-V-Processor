@@ -26,7 +26,7 @@ input [31:0] pc_next,
 output reg [31:0] pc
 );
 
-always @(posedge clk ) begin 
+always @(posedge clk or negedge rst) begin // Trigger on clock edge or asynchronous reset
    if (!rst) 
        pc  <= 32'b0;
       
