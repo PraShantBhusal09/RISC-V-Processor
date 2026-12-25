@@ -22,21 +22,38 @@
 
 
 
+`timescale 1ns / 1ps
+
 module instruction_memory(
-    input  [31:0] addr,        
-    output [31:0] instruction 
+    input  [31:0] addr,
+    output reg [31:0] instruction
 );
 
-    // 64 words of 32-bit memory (256 bytes total)
+    // 64 words, each containing 32 bits
     reg [31:0] mem [0:63];
 
+    integer i;
+
     initial begin
-        mem[0] = 32'h00500093; // addi x1, x0, 5    (x1 = 5)
-        mem[1] = 32'h00a00113; // addi x2, x0, 10   (x2 = 10)
-        mem[2] = 32'h002081b3; // add  x3, x1, x2   (x3 = 15)
-        mem[3] = 32'h00310233; // add  x4, x2, x3   (x4 = 25)
-        mem[4] = 32'h402082b3; // sub  x5, x1, x2   (x5 = -5)
+        // Initialize all memory locations with NOP
+        for (i = 0; i < 64; i = i + 1) begin
+            mem[i] = 32'h00000013;
+        end
+
+        // Program instructions
+        mem[0] = 32'h00500093; // addi x1, x0, 5
+        mem[1] = 32'h00a00113; // addi x2, x0, 10
+        mem[2] = 32'h002081b3; // add  x3, x1, x2
+        mem[3] = 32'h00310233; // add  x4, x2, x3
+        mem[4] = 32'h402082b3; // sub  x5, x1, x2
     end
-    assign instruction = mem[addr[31:2]];
+
+    // Read instruction using word address
+    always @(*) begin
+        if ((addr[1:0] != 2'b00) || (addr[31:8] != 24'b0))
+            instruction = 32'h00000013;
+        else
+            instruction = mem[addr[7:2]];//We have 64 memory locations, so we need 6 bits to select one location
+    end
 
 endmodule
