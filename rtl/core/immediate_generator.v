@@ -34,7 +34,9 @@ module immediate_generator(
     always @(*) begin
         case(sel)
             i_type : begin
-                imm = {{20{instruction[31]}}, instruction[31:20]};
+                //{20{instruction[31]}}	Repeat sign bit 20 times 
+                imm = {{20{instruction[31]}}, instruction[31:20]}; /*select the sign bit (instruction[31]) to preserve the original number's sign
+                 when extending a smaller immediate to 32 bits. this process is called sign extension */
             end
             
             s_type : begin 
