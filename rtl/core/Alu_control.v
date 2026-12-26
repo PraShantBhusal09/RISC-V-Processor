@@ -26,16 +26,16 @@ module Alu_control(
     output reg [4:0] alu_sel
 );
 //here same as alu module 
-    localparam ALU_ADD  = 5'b00000;
-    localparam ALU_SUB  = 5'b00001;
-    localparam ALU_OR   = 5'b00010;
-    localparam ALU_AND  = 5'b00011;
-    localparam ALU_XOR  = 5'b00100;
-    localparam ALU_SLL  = 5'b00101;
-    localparam ALU_SRL  = 5'b00110;
-    localparam ALU_SRA  = 5'b00111;
-    localparam ALU_SLT  = 5'b01000;
-    localparam ALU_SLTU = 5'b01001;
+    localparam ALU_ADD  = 5'b00000,
+               ALU_SUB  = 5'b00001,
+               ALU_OR   = 5'b00010,
+               ALU_AND  = 5'b00011,
+               ALU_XOR  = 5'b00100,
+               ALU_SLL  = 5'b00101,
+               ALU_SRL  = 5'b00110,
+               ALU_SRA  = 5'b00111,
+               ALU_SLT  = 5'b01000,
+               ALU_SLTU = 5'b01001;
 
     always @(*) begin
 
