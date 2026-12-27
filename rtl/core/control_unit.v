@@ -20,7 +20,6 @@
 //////////////////////////////////////////////////////////////////////////////////
 
 
-`timescale 1ns / 1ps
 
 module control_unit(
     input wire [6:0] opcode,
@@ -29,19 +28,18 @@ module control_unit(
     output reg alu_src,
     output reg mem_read,
     output reg mem_write,
-    output reg result_src,
+    output reg [1:0] result_src,
     output reg branch,
     output reg jump
 );
 
     always @(*) begin
 
-        // Default values
         reg_write  = 1'b0;
         alu_src    = 1'b0;
         mem_read   = 1'b0;
         mem_write  = 1'b0;
-        result_src = 1'b0;
+        result_src = 2'b00;
         branch     = 1'b0;
         jump       = 1'b0;
 
@@ -63,7 +61,7 @@ module control_unit(
                 reg_write  = 1'b1;
                 alu_src    = 1'b1;
                 mem_read   = 1'b1;
-                result_src = 1'b1;
+                result_src = 2'b01;
             end
 
             // Store
@@ -79,22 +77,24 @@ module control_unit(
 
             // JAL
             7'b1101111: begin
-                reg_write = 1'b1;
-                jump      = 1'b1;
+                reg_write  = 1'b1;
+                jump       = 1'b1;
+                result_src = 2'b10;
             end
 
             // JALR
             7'b1100111: begin
-                reg_write = 1'b1;
-                alu_src   = 1'b1;
-                jump      = 1'b1;
+                reg_write  = 1'b1;
+                alu_src    = 1'b1;
+                jump       = 1'b1;
+                result_src = 2'b10;
             end
 
             default: begin
-                // All signals remain at default values
             end
 
         endcase
     end
 
 endmodule
+

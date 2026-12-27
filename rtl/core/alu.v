@@ -33,23 +33,25 @@ module alu(
       carry =1'b0;
       
       case(sel)
-       
+        //add
          5'b00000: begin
          {carry,Z} = A+B ;
          end 
-         
+         //sub
          5'b00001 : begin
          Z = A-B ;
          end
          
+         //or
           5'b00010 : begin
          Z = A| B ;
          end
-         
+         //and
           5'b00011 : begin
          Z = A&B ;
          end
          
+         //xor
           5'b00100 : begin
          Z = A^B ;
          end

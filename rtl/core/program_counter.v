@@ -20,19 +20,17 @@
 //////////////////////////////////////////////////////////////////////////////////
 
 module program_counter(
-input clk,
-input rst,
-input [31:0] pc_next,
-output reg [31:0] pc
+    input wire clk,
+    input wire rst,
+    input wire [31:0] pc_next,
+    output reg [31:0] pc
 );
 
-always @(posedge clk or negedge rst) begin // Trigger on clock edge or asynchronous reset
-   if (!rst) 
-       pc  <= 32'b0;
-      
+always @(posedge clk or negedge rst) begin
+    if (rst == 1'b0)
+        pc <= 32'b0;
     else
-    
-      pc <=   pc_next ;
-      
-      end
+        pc <= pc_next;
+end
+
 endmodule

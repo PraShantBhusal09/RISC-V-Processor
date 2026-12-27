@@ -20,41 +20,39 @@
 //////////////////////////////////////////////////////////////////////////////////
 
 
-module reg_file(
 
- input rst,clk ,
- input wire [4:0] rs1,rs2 ,// source registers
- input  wire [4:0] rd ,// destination register
- input [31:0] wd ,// write data
- input wire en , 
- 
- output [31:0] rd1 ,// read data 1
- output [31:0] rd2 //read data 2
+module reg_file(
+    input  wire        clk,
+    input  wire        rst,         // active-low reset
+    input  wire [4:0]  rs1,         // source register 1
+    input  wire [4:0]  rs2,         // source register 2
+    input  wire [4:0]  rd,          // destination register
+    input  wire [31:0] wd,          // write data
+    input  wire        en,          // write enable
+
+    output wire [31:0] rd1,         // read data 1
+    output wire [31:0] rd2,         // read data 2
+
+    input  wire [4:0]  debug_addr,  // debug read address
+    output wire [31:0] debug_data   // debug read data
 );
 
-reg[31:0] registers [0:31]; //32 register each of 32 bits
+    reg [31:0] registers [0:31];
+    integer i;
 
-integer i ;
+    always @(posedge clk or negedge rst) begin
+        if (!rst) begin
+            for (i = 0; i < 32; i = i + 1)
+                registers[i] <= 32'b0;
+        end
+        else if (en && (rd != 5'd0)) begin
+            registers[rd] <= wd;
+        end
+    end
 
-always @(posedge clk or negedge rst) begin
-    if (!rst) begin
-    
-     for(i=0 ; i<32 ; i= i+1)
-       registers[i] = 32'b0;
-       
-       end
-       
-       else begin
-       
-       if (en && (rd != 5'b00000))// register x0 is hardwired to 0, so we should not write to it
-       registers[rd] <= wd ;
-       
-       end 
-       
-    end   
-    
-       assign rd1 = (rs1 == 5'b00000)? 32'b0 : registers[rs1] ; // register x0 is hardwired to 0, so if rs1 is 0, rd1 should be 0. Otherwise, read the value from the register file at index rs1
-       assign rd2 = (rs2 ==5'b00000)? 32'b0 : registers[rs2];    
-
+    // x0 always reads as zero
+    assign rd1        = (rs1 == 5'd0)        ? 32'b0 : registers[rs1];
+    assign rd2        = (rs2 == 5'd0)        ? 32'b0 : registers[rs2];
+    assign debug_data = (debug_addr == 5'd0) ? 32'b0 : registers[debug_addr];
 
 endmodule
